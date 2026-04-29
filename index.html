@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario con Multi-pagina</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Formulario Multi-pagina</h1>
+        <div class="tabs">
+            <button class="tab-btn" onclick="showTab(0)">Datos Personales</button>
+            <button class="tab-btn" onclick="showTab(1)">Familiares</button>
+            <button class="tab-btn" onclick="showTab(2)">Condiciones de Salud</button>
+            <button class="tab-btn" onclick="showTab(3)">Internamientos</button>
+            <button class="tab-btn" onclick="showTab(4)">Presentar Datos</button>
+        </div>
+
+        <form id="multiPageForm">
+            <!-- tabs 1 - Datos Personales -->
+            <div class="tab-content" id="page1">
+                <h2>Datos Personales</h2>
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" required>
+                <label for="dob">Fecha de Nacimiento:</label>
+                <input type="date" id="dob" required>
+            </div>
+
+            <!-- tabs 2 - Familiares -->
+            <div class="tab-content" id="page2">
+                <h2>Familiares</h2>
+                <div id="familyMembers">
+                    <div class="family-member">
+                        <label for="familyName">Nombre:</label>
+                        <input type="text" class="familyName">
+                        <label for="familyRelation">Parentesco:</label>
+                        <input type="text" class="familyRelation">
+                        <label for="familyAge">Edad:</label>
+                        <input type="number" class="familyAge">
+                    </div>
+                </div>
+                <button type="button" onclick="addFamilyMember()">Agregar Familiar</button>
+            </div>
+
+            <!-- tabs 3 - Condiciones de Salud -->
+            <div class="tab-content" id="page3">
+                <h2>Condiciones Pre-Existentes de Salud</h2>
+                <div id="healthConditions">
+                    <div class="health-condition">
+                        <label for="conditionName">Enfermedad:</label>
+                        <input type="text" class="conditionName">
+                        <label for="conditionDuration">Tiempo con la Enfermedad:</label>
+                        <input type="number" class="conditionDuration">
+                    </div>
+                </div>
+                <button type="button" onclick="addHealthCondition()">Agregar Condición</button>
+            </div>
+
+            <!-- tabs 4 - Internamientos -->
+            <div class="tab-content" id="page4">
+                <h2>Internamientos Realizados</h2>
+                <div id="hospitalizations">
+                    <div class="hospitalization">
+                        <label for="hospitalizationDate">Fecha:</label>
+                        <input type="date" class="hospitalizationDate">
+                        <label for="hospitalName">Centro Médico:</label>
+                        <input type="text" class="hospitalName">
+                        <label for="diagnosis">Diagnóstico:</label>
+                        <input type="text" class="diagnosis">
+                    </div>
+                </div>
+                <button type="button" onclick="addHospitalization()">Agregar Internamiento</button>
+            </div>
+
+            <!-- tabs 5 - Presentar los datos -->
+            <div class="tab-content" id="page5">
+                <h2>Presentar los Datos Registrados</h2>
+                <pre id="summary"></pre>
+            </div>
+        </form>
+
+        <div class="actions">
+           <button type="button" class="btn-prev" onclick="previousTab()">⬅ Anterior</button>
+           <button type="button" class="btn-next" onclick="nextTab()">Siguiente ➡</button>
+           <button type="button" class="btn-save" onclick="submitForm()">💾 Guardar</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

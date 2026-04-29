@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario y Creación de Archivo JSON</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        form {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin: 5px 0;
+        }
+        input {
+            padding: 8px;
+            margin: 5px 0;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .data-display {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Formulario de Datos</h1>
+
+<form id="dataForm">
+    <label for="nombre">Nombre:</label>
+    <input type="text" id="nombre" name="nombre" required>
+    
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="email" required>
+    
+    <label for="telefono">Teléfono:</label>
+    <input type="text" id="telefono" name="telefono" required>
+    
+    <label for="direccion">Dirección:</label>
+    <input type="text" id="direccion" name="direccion" required>
+    
+    <label for="edad">Edad:</label>
+    <input type="number" id="edad" name="edad" required>
+    
+    <button type="submit">Enviar</button>
+</form>
+
+<div class="data-display">
+    <h2>Datos Guardados:</h2>
+    <pre id="jsonData"></pre>
+</div>
+
+<!-- Botón para descargar el archivo JSON -->
+<button id="downloadBtn" style="display: none;">Descargar archivo JSON</button>
+
+<script>
+// Función para manejar el envío del formulario
+document.getElementById('dataForm').addEventListener('submit', function(event) {
+    event.preventDefault(); // Prevenir el comportamiento por defecto de envío del formulario
+
+    // Obtener los valores de los campos del formulario
+    const nombre = document.getElementById('nombre').value;
+    const email = document.getElementById('email').value;
+    const telefono = document.getElementById('telefono').value;
+    const direccion = document.getElementById('direccion').value;
+    const edad = document.getElementById('edad').value;
+
+    // Crear un objeto con los datos
+    const datos = {
+        nombre,
+        email,
+        telefono,
+        direccion,
+        edad
+    };
+
+    // Convertir los datos a formato JSON y almacenarlos en localStorage
+    localStorage.setItem('formData', JSON.stringify(datos));
+
+    // Mostrar los datos en la misma página
+    mostrarDatos();
+
+    // Crear y mostrar el botón para descargar el archivo JSON
+    crearArchivoJSON(datos);
+});
+
+// Función para mostrar los datos almacenados
+function mostrarDatos() {
+    const datosGuardados = localStorage.getItem('formData');
+    if (datosGuardados) {
+        const jsonData = JSON.parse(datosGuardados);
+        document.getElementById('jsonData').textContent = JSON.stringify(jsonData, null, 2);
+    } else {
+        document.getElementById('jsonData').textContent = 'No hay datos guardados.';
+    }
+}
+
+// Función para crear el archivo JSON y permitir su descarga
+function crearArchivoJSON(datos) {
+    const json = JSON.stringify(datos, null, 2);
+    
+    // Crear un objeto Blob con los datos JSON
+    const blob = new Blob([json], { type: 'application/json' });
+
+    // Crear una URL para el Blob
+    const url = URL.createObjectURL(blob);
+
+    // Obtener el botón de descarga
+    const downloadBtn = document.getElementById('downloadBtn');
+
+    // Configurar el enlace de descarga
+    downloadBtn.href = url;
+    downloadBtn.download = 'datos.json';
+    downloadBtn.style.display = 'inline-block'; // Mostrar el botón
+
+    // Hacer que el botón sea un enlace que permite la descarga
+    downloadBtn.addEventListener('click', function() {
+        // Revocar la URL después de la descarga para liberar recursos
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+    });
+}
+
+// Mostrar los datos al cargar la página si existen
+window.onload = mostrarDatos;
+</script>
+
+</body>
+</html>
